@@ -87,6 +87,9 @@
     mode: "0644"
   register: focalboard_systemd_service_result
 
+- name: Determine whether Focalboard container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 - name: Determine whether Focalboard needs a restart
   ansible.builtin.set_fact:
     focalboard_restart_necessary: >-
@@ -96,4 +99,5 @@
         or focalboard_systemd_service_result.changed | default(false)
         or focalboard_container_image_pull_result_ansible_module.changed | default(false)
         or focalboard_container_image_pull_result_command.changed | default(false)
+        or focalboard_container_stale | bool
       }}
