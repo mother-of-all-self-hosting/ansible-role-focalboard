@@ -59,6 +59,7 @@
       loop:
         - "{{ focalboard_base_path }}/env"
         - "{{ focalboard_base_path }}/labels"
+        - "{{ focalboard_config_path }}/config.json"
         - "{{ devture_systemd_docker_base_systemd_path }}/{{ focalboard_identifier }}.service"
 
 - name: Determine whether Focalboard container is stale
