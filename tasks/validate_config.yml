@@ -30,6 +30,13 @@
     - focalboard_gid
     - focalboard_database_type
 
+- name: Fail if Focalboard architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ focalboard_architecture }}`) which is not currently supported.
+      This Focalboard role also does not support self-building yet, so it's not possible to make use of it.
+  when: "focalboard_architecture not in ['amd64']"
+
 - name: Fail if Focalboard database type invalid
   ansible.builtin.fail:
     msg: >-
